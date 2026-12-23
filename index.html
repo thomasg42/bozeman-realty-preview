@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<meta name="theme-color" content="#0e0d0b">
+<title>Bozeman Realty | Preview concept by Forever Gold AI</title>
+<link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-var.woff2" crossorigin>
+<style>
+@font-face{font-family:Montserrat;src:url("fonts/montserrat-latin-var.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Jost;src:url("fonts/jost-latin-var.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#0e0d0b;--bg2:#15130f;--bg3:#1d1a14;--cream:#fbf4e7;--gold:#d9b46c;--mute:#cfc6b6;--line:rgba(251,244,231,.16);--h:64px;--ch:120vh}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:var(--h);scroll-padding-bottom:150px;background:var(--ink)}
+body{font:18px/1.6 Jost,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--cream);background:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;color:#fff}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* demo notice + header: clear over the hero, solid near-black with a gold line after it. No blur over moving pictures. */
+.demo{position:relative;z-index:60;background:#000;color:#d8d2c6;font-size:13px;text-align:center;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top))}
+header{position:sticky;top:0;z-index:50;isolation:isolate;display:flex;align-items:center;gap:14px;justify-content:space-between;min-height:64px;
+  padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));color:#fff}
+header::before,header::after{content:"";position:absolute;inset:0;z-index:-1;transition:opacity .35s ease}
+header::before{background:linear-gradient(180deg,rgba(8,7,6,.72),rgba(8,7,6,0))}
+header::after{background:#0e0d0b;border-bottom:1px solid rgba(217,180,108,.55);box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0}
+header.solid::after{opacity:1}header.solid::before{opacity:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;min-height:48px;text-decoration:none}
+.brand svg{flex:none;width:34px;height:26px}
+.brand b{display:block;font:800 16px/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.brand small{display:block;margin-top:5px;font:500 10.5px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;opacity:.86;padding:12px 2px}.nav a:hover{opacity:1}
+.call{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;min-width:48px;padding:0 20px;border-radius:999px;font-size:16px;font-weight:600;
+  background:var(--cream);color:#14110c;text-decoration:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.call:hover{background:#fff}
+.call svg{width:18px;height:18px;flex:none}
+@media(max-width:1100px){.nav{display:none}}
+@media(max-width:620px){.brand .bc{display:none}}
+@media(max-width:560px){.call .cnum{display:none}}
+@media(max-width:420px){header{gap:10px}.brand{gap:8px}.brand b{font-size:13.5px;letter-spacing:.14em}.brand svg{width:28px;height:22px}.call{padding:0 15px}}
+@media(max-width:350px){.brand b{font-size:12.5px;letter-spacing:.1em}.call svg{display:none}.brand small{display:none}}
+
+/* hero: a live 3D Gallatin Valley at dusk, seen through the word BOZEMAN; scrolling lifts the dark and flies on */
+.hero{position:relative;margin-top:calc(-1 * (var(--h) + var(--demo,0px)))}
+.hero .stage{position:relative;height:100vh;height:100svh;overflow:hidden;--hz:42%;background:linear-gradient(180deg,#1a2233 calc(var(--hz) - 60%),#45465a calc(var(--hz) - 28%),#b98262 calc(var(--hz) - 9%),#e0a385 var(--hz))}
+html.motion .hero{height:250vh}
+html.motion .hero .stage{position:sticky;top:0}
+html.motion .hero.nogl{height:auto}html.motion .hero.nogl .stage{position:relative}
+#valley,.hero .poster{position:absolute;inset:0;width:100%;height:100%}
+.hero .poster{object-fit:cover;display:none}
+.hero.nogl .poster,html:not(.motion) .hero .poster{display:block}
+.hero.nogl #valley,html:not(.motion) #valley{display:none}
+.knock{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.knock{background:rgba(9,8,7,var(--a,.8));mix-blend-mode:multiply}
+.knock span{display:block;font:800 clamp(60px,17vw,330px)/.8 Montserrat,sans-serif;letter-spacing:-.03em;color:#fff;white-space:nowrap;transform:translateY(-6vh) scale(var(--k,1));transform-origin:50% 50%}
+html:not(.motion) .knock,.hero.nogl .knock{display:none}
+.hero .copy{position:absolute;left:0;right:0;top:calc(50% + clamp(28px,7.6vw,150px) - 6vh);padding:0 6vw;text-align:center;will-change:transform,opacity}
+.hero h1{font-size:0}
+.hero h1 .w1{display:block;font-size:clamp(46px,9vw,120px);letter-spacing:-.02em}
+html.motion .hero:not(.nogl) h1 .w1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero h1 .w2{display:block;font:600 clamp(15px,2.1vw,30px)/1 Montserrat,sans-serif;letter-spacing:.62em;margin-right:-.62em;text-transform:uppercase;color:var(--cream)}
+html:not(.motion) .hero .copy,.hero.nogl .copy{top:auto;bottom:12vh}
+.hero .line{margin:16px auto 0;font-size:clamp(16px,1.8vw,21px);color:#f4ece0;max-width:40ch;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero .cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15.5px;text-decoration:none;border:0;cursor:pointer}
+.btn.p{background:linear-gradient(100deg,#ecd08f,#b8914a);color:#17130c;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.btn.g{border:1.5px solid rgba(251,244,231,.7);color:#fff;background:rgba(0,0,0,.22)}
+.btn svg{width:18px;height:18px}
+.cue{display:none;position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);color:#fff;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.cue::after{content:"";display:block;width:1px;height:30px;margin:8px auto 0;background:linear-gradient(#fff,transparent)}
+html.motion .cue{display:block}
+.hpause{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;min-width:72px;min-height:48px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.35);color:#fff;font:600 13px Montserrat,sans-serif;cursor:pointer;display:none}
+html.motion .hero:not(.nogl) .hpause{display:block}
+
+/* highlights belt */
+.strip{position:relative;display:flex;align-items:center;background:var(--bg3);border-top:1px solid rgba(217,180,108,.25);border-bottom:1px solid rgba(217,180,108,.25);color:#fff;font-weight:500;letter-spacing:.04em}
+.belt{flex:1;overflow:hidden;white-space:nowrap;padding:14px 0}
+.belt .track{display:inline-block;animation:run 40s linear infinite}
+.strip.paused .track{animation-play-state:paused}
+.belt span{margin:0 26px}.belt span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin-right:26px;vertical-align:middle}
+@keyframes run{to{transform:translateX(-50%)}}
+.pause{flex:none;min-width:72px;min-height:48px;margin:0 8px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(0,0,0,.2);color:#fff;font:600 13px Montserrat,sans-serif;cursor:pointer}
+
+/* shared */
+section{position:relative}
+.wrap{max-width:1240px;margin:0 auto;padding:12vh 5vw}
+.eyebrow{font:600 12.5px/1.2 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h2{font-size:clamp(32px,5vw,62px);margin:10px 0 14px;max-width:18ch}
+.lead{font-size:clamp(17px,1.9vw,21px);max-width:46ch;color:var(--mute)}
+html.motion .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+html.motion .rv.in{opacity:1;transform:none}
+
+/* find your place: big buttons, no dropdowns */
+.find{background:radial-gradient(ellipse at 50% 0%,#26211a 0%,#14120e 58%,#0e0d0b 100%);overflow:hidden;overflow:clip}
+.find .wrap{padding-top:11vh;padding-bottom:9vh}
+.step{margin-top:30px}
+.step>h3{display:flex;align-items:center;gap:10px;margin-bottom:14px;font:600 13px/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.step>h3 i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(217,180,108,.16);font-style:normal;font-size:12px;letter-spacing:0}
+.towns{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(10px,1.6vw,24px);perspective:900px}
+.town{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;border:0;background:none;cursor:pointer;min-height:48px}
+.lens{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#1b1813;box-shadow:0 16px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(251,244,231,.18);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease,box-shadow .25s ease}
+.lens img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform .6s ease}
+.town:hover .lens img{transform:scale(1.26)}
+.lens::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.3),rgba(255,255,255,0) 42%),radial-gradient(circle,rgba(0,0,0,0) 56%,rgba(0,0,0,.5) 100%)}
+.town b{font:600 14px/1.2 Montserrat,sans-serif;text-align:center}
+.town[aria-pressed="true"] .lens{box-shadow:0 0 0 3px var(--gold),0 18px 36px rgba(0,0,0,.55)}
+.town[aria-pressed="true"] b{color:var(--gold)}
+.town.all .lens{display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#3b3326,#18150f)}
+.town.all svg{width:46%;height:46%;color:var(--gold)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 14px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));font-size:16px;font-weight:500;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.25);transition:transform .2s ease,border-color .2s ease}
+.opt svg{width:26px;height:26px;flex:none;color:var(--gold)}
+.opt:hover{transform:translateY(-2px);border-color:rgba(217,180,108,.55)}
+.opt[aria-pressed="true"]{background:linear-gradient(160deg,#ecd08f,#b8914a);color:#17130c;border-color:transparent}
+.opt[aria-pressed="true"] svg{color:#17130c}
+.opt:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.opt.t{padding:0 18px}
+.typed{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.typed input{flex:1 1 280px;min-height:52px;padding:12px 16px;border-radius:14px;border:1px solid rgba(251,244,231,.28);background:rgba(255,255,255,.06);color:#fff;font:400 17px Jost,sans-serif}
+.typed input::placeholder{color:rgba(251,244,231,.55)}
+.gobar{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:30px;padding:14px 14px 14px 22px;border-radius:18px;background:#16140f;border:1px solid rgba(217,180,108,.4);box-shadow:0 20px 44px rgba(0,0,0,.5);transition:opacity .3s ease,transform .3s ease,visibility 0s}
+/* while "Find your place." is still low on the screen the sticky bar would sit on it, so it waits (set by the scroll loop; no JS = always shown) */
+.gobar.wait{opacity:0;transform:translateY(14px);visibility:hidden;pointer-events:none;transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
+.gobar p{font:600 16px/1.35 Montserrat,sans-serif;color:#fff}
+.gobar small{display:block;font:400 13px/1.3 Jost,sans-serif;color:var(--mute);margin-top:2px}
+
+/* listings: 3D tilt cards, numbers and icons instead of paragraphs */
+.listings{background:var(--ink)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);perspective:1300px}
+.card{position:relative;border-radius:22px;overflow:hidden;background:#17140f;border:1px solid rgba(251,244,231,.1);box-shadow:0 30px 60px rgba(0,0,0,.5);
+  transform:translateY(var(--ty,0px)) scale(var(--s,1)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+.card .pic{position:relative;aspect-ratio:3/2;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.card .tag{position:absolute;left:16px;top:16px;padding:6px 12px;border-radius:999px;background:rgba(10,9,8,.72);border:1px solid rgba(251,244,231,.3);font:600 12px/1.2 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.card .body{padding:22px 24px 26px}
+.price{font:800 clamp(28px,3.1vw,40px)/1 Montserrat,sans-serif;color:#fff}
+.addr{margin-top:6px;font-size:16px;color:var(--mute)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:16px;list-style:none}
+.stats li{display:flex;align-items:center;gap:8px;font-weight:500;font-size:16px}
+.stats svg{width:22px;height:22px;color:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* the 152 acres: real terrain, the parcel draws itself */
+.land{background:#0b0c0e;color:#fff}
+.land .stage{position:relative;height:100vh;height:calc(100svh - var(--h));overflow:hidden;--hz:30%;background:linear-gradient(180deg,#232937 calc(var(--hz) - 60%),#55586a calc(var(--hz) - 30%),#b48a74 calc(var(--hz) - 10%),#dbad8f var(--hz))}
+html.motion .land{height:640vh}
+html.motion .land .stage{position:sticky;top:var(--h)}
+#parcel,.land .poster{position:absolute;inset:0;width:100%;height:100%}
+#parcel{touch-action:pan-y;cursor:grab}
+.land .poster{object-fit:cover;display:none}
+.land.nogl .poster,html:not(.motion) .land .poster{display:block}
+.land.nogl #parcel,html:not(.motion) #parcel,html:not(.motion) .mtag,.land.nogl .mtag{display:none}
+.land .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,6,8,.66) 0%,rgba(6,6,8,0) 24%,rgba(6,6,8,0) 52%,rgba(6,6,8,.78) 100%)}
+.lhead{position:absolute;z-index:4;left:5vw;right:5vw;top:3.6vh;text-shadow:0 2px 16px rgba(0,0,0,.6);pointer-events:none}
+.lhead h2{font-size:clamp(26px,3.4vw,48px);margin:6px 0 0;max-width:none}
+.lrail{display:flex;align-items:center;gap:6px;margin-top:12px;font:600 12.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.lrail .rn{margin-right:10px;white-space:nowrap}.lrail i{width:24px;height:3px;border-radius:2px;background:rgba(255,255,255,.28)}.lrail i.on{background:var(--gold)}
+html:not(.motion) .lrail{display:none}
+.lcaps{position:absolute;z-index:4;left:5vw;right:5vw;bottom:6.5vh;pointer-events:none}
+.lcap{position:absolute;left:0;bottom:0;max-width:min(780px,90vw);opacity:0;text-shadow:0 2px 18px rgba(0,0,0,.65);will-change:transform,opacity}
+.lcap .big{display:block;font:800 clamp(54px,8vw,124px)/.9 Montserrat,sans-serif;letter-spacing:-.02em;color:#fff}
+.lcap .big small{font-size:.36em;letter-spacing:0;margin-left:.14em}
+.lcap p{margin-top:10px;font:600 clamp(18px,2vw,25px)/1.25 Montserrat,sans-serif;color:var(--cream)}
+.lcap .src{display:block;margin-top:6px;font:400 13px/1.35 Jost,sans-serif;color:rgba(251,244,231,.78)}
+.lcap .acts,.fc .acts{pointer-events:auto}
+.gets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;max-width:780px}
+.get{border-radius:14px;overflow:hidden;transform-origin:50% 100%;background:rgba(12,11,9,.82);border:1px solid rgba(251,244,231,.2);box-shadow:0 16px 34px rgba(0,0,0,.45);text-shadow:none}
+.get img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.get b{display:flex;align-items:center;gap:8px;padding:9px 11px;font:600 14px/1.2 Montserrat,sans-serif}
+.get svg{width:20px;height:20px;flex:none;color:var(--gold)}
+.mtag{position:absolute;left:0;top:0;z-index:3;padding:6px 11px;border-radius:999px;background:rgba(10,9,8,.74);border:1px solid rgba(251,244,231,.32);font:600 12.5px/1.2 Montserrat,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.mtag::after{content:"";position:absolute;left:var(--sx,50%);top:100%;width:1px;height:16px;background:rgba(251,244,231,.6)}
+.legend{position:absolute;z-index:4;right:max(14px,2.4vw);top:calc(3.6vh + 4px);display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:12px;color:rgba(251,244,231,.85);text-shadow:0 1px 6px #000;pointer-events:none;text-align:right}
+.compass{width:38px;height:38px}
+.legend .k{display:flex;align-items:center;gap:7px}
+.legend .k i{display:inline-block;width:18px;height:3px;border-radius:2px}
+html:not(.motion) .legend .drag{display:none}
+html:not(.motion) .lcaps{position:static;padding:0 5vw 8vh}
+html:not(.motion) .lcap{position:static;opacity:1;margin-top:34px}
+html:not(.motion) .land .stage{height:auto;min-height:0;background:none;display:flex;flex-direction:column}html:not(.motion) .lhead{order:-1}
+html:not(.motion) .land .poster{position:relative;height:auto;aspect-ratio:16/10;max-height:80vh}@media(orientation:portrait){html:not(.motion) .land .poster{aspect-ratio:4/3;object-position:56% 50%}}
+html:not(.motion) .lhead,html:not(.motion) .legend{position:relative;left:auto;right:auto;top:auto;bottom:auto;padding:8vh 5vw 3vh;align-items:flex-start;text-align:left}html:not(.motion) .legend .k{display:flex}
+html:not(.motion) .land .shade{display:none}
+
+/* stacks (the creek house): one sticky stage; pictures fly past with the scroll position, never on a timer */
+.stackx{background:#0b0a09}
+.shead{max-width:1240px;margin:0 auto;padding:12vh 5vw 4vh}
+.fr{margin:0}
+.fr .ph{position:relative;overflow:hidden}
+.fr img{width:100%;height:auto}
+.fc{max-width:1240px;margin:0 auto;padding:18px 5vw 9vh}
+.fc .n{font:600 12.5px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.fc h3{font-size:clamp(30px,4.4vw,64px);margin:6px 0 10px}
+.chipsx{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chipsx li{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(10,9,8,.6);border:1px solid rgba(251,244,231,.25);font-weight:500;font-size:15.5px}
+.chipsx svg{width:20px;height:20px;color:var(--gold)}
+.rail{display:none}
+html.motion .stackx{height:calc(var(--n) * var(--ch) + 100vh - var(--h));height:calc(var(--n) * var(--ch) + 100svh - var(--h))}
+html.motion .stackx .sstage{position:sticky;top:var(--h);height:calc(100vh - var(--h));height:calc(100svh - var(--h));overflow:hidden}
+html.motion .stackx .shead{position:absolute;z-index:5;left:5vw;top:3.6vh;width:min(70vw,980px);margin:0;padding:0;max-width:none;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+html.motion .stackx .shead h2{font-size:clamp(26px,3.2vw,44px);margin:6px 0 0;max-width:none}
+html.motion .fr{position:absolute;inset:0;pointer-events:none;opacity:0}
+html.motion .fr:first-of-type{opacity:1}
+html.motion .fr .ph{position:absolute;inset:0}
+html.motion .fr .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+html.motion .fr .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,.62) 0%,rgba(8,7,6,.1) 24%,rgba(8,7,6,0) 40%,rgba(8,7,6,0) 52%,rgba(8,7,6,.82) 100%)}
+html.motion .fc{position:absolute;z-index:4;left:5vw;right:5vw;bottom:7vh;margin:0;padding:0;max-width:none;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6);will-change:transform,opacity}
+html.motion .fr:not(:first-of-type) .fc{opacity:0}
+/* small gold labels sit on a dark pill: "THE CREEK" over bright water was unreadable with a shadow alone */
+html.motion .fc .n{display:inline-block;padding:5px 11px;border-radius:999px;background:rgba(10,9,8,.62);text-shadow:none}
+.rail{align-items:center;gap:6px;margin-top:12px;font:600 12.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.rail .rn{margin-right:10px;white-space:nowrap}.rail i{width:24px;height:3px;border-radius:2px;background:rgba(255,255,255,.28)}.rail i.on{background:var(--gold)}
+html.motion .rail{display:flex}
+#creek{--ch:118vh}
+.cnote{max-width:1240px;margin:0 auto;padding:0 5vw 3vh;font-size:12.5px;color:var(--mute)}
+html.motion .cnote{position:absolute;z-index:6;right:5vw;bottom:1.8vh;left:auto;margin:0;padding:0;font-size:12px;color:rgba(255,255,255,.74);text-shadow:0 1px 6px rgba(0,0,0,.85);pointer-events:none}
+
+/* reviews in the window: the photo holds inside an opening window while their real quotes fly through */
+.window{background:var(--ink)}
+html.motion .window{height:320vh}
+.wstage{position:relative;overflow:hidden;padding:12vh 5vw}
+html.motion .wstage{position:sticky;top:var(--h);height:calc(100vh - var(--h));height:calc(100svh - var(--h));padding:0}
+.wpane{position:absolute;inset:0;overflow:hidden}
+html.motion .wpane{clip-path:inset(var(--wi,15%) var(--wj,20%) var(--wi,15%) var(--wj,20%) round var(--wr,28px));will-change:clip-path}
+.wpane img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.wpane::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(8,7,6,.2),rgba(8,7,6,.7))}
+.whead{position:relative;z-index:3;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+html.motion .whead{position:absolute;left:0;right:0;top:4.5vh}
+.whead h2{margin:8px auto 0;font-size:clamp(28px,3.6vw,50px);max-width:none}
+.quotes{position:relative;z-index:4;display:grid;gap:18px;max-width:720px;margin:6vh auto 0}
+html.motion .quotes{position:absolute;inset:0;display:block;max-width:none;margin:0}
+.quote{padding:26px 30px;border-radius:20px;background:rgba(14,12,10,.8);border:1px solid rgba(251,244,231,.22);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+html.motion .quote{position:absolute;left:50%;top:56%;width:min(680px,86vw);opacity:0;will-change:transform,opacity}
+.quote p{font:500 clamp(18px,2vw,24px)/1.45 Jost,sans-serif;color:#fff}
+.quote b{display:block;margin-top:14px;font:600 13.5px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+
+/* meet Jon */
+.jon{background:linear-gradient(180deg,#0e0d0b,#17130e)}
+.jon .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:5vw;align-items:center}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.num{padding:24px;border-radius:18px;background:linear-gradient(160deg,rgba(217,180,108,.16),rgba(217,180,108,.03));border:1px solid rgba(217,180,108,.32)}
+.num b{display:block;font:800 clamp(38px,4.6vw,62px)/1 Montserrat,sans-serif;color:#fff}
+.num b.w{font-size:clamp(26px,2.9vw,42px);line-height:1.1}
+.num span{display:block;margin-top:8px;color:var(--mute);font-size:15px;line-height:1.4}
+.who{font:600 15px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:-4px}
+
+/* scenic request form */
+.quotewrap{position:relative;background:#16120e}
+.area{position:relative;isolation:isolate;color:#fff;display:grid;grid-template-columns:1fr min(42vw,480px);gap:42px 5vw;align-items:center;min-height:100svh;
+  padding:clamp(110px,9vw,170px) max(5vw,calc((100vw - 1260px)/2)) clamp(70px,6vw,110px);overflow:hidden}
+html.motion .quotewrap.pinned{height:calc(100vh + 80vh);height:calc(100svh + 80vh)}
+html.motion .quotewrap.pinned .area{position:sticky;top:var(--h);min-height:0;height:calc(100vh - var(--h));height:calc(100svh - var(--h));padding-top:clamp(36px,4vw,72px);padding-bottom:clamp(36px,4vw,72px)}
+.abg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 60%;transform-origin:50% 62%;will-change:transform}
+.atint{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,11,8,.86) 0%,rgba(14,11,8,.1) 28%,rgba(24,16,10,.24) 58%,rgba(14,10,8,.88) 100%),linear-gradient(90deg,rgba(14,10,8,.66),rgba(14,10,8,0) 62%)}
+.valley{text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.valley h2{font-size:clamp(40px,5vw,76px);margin:12px 0 10px;max-width:13ch}
+.valley .lead{color:#f3ebe0}
+.valley .tel{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:18px;font:700 clamp(20px,2vw,25px) Montserrat,sans-serif;text-decoration:none}
+.valley .tel svg{width:22px;height:22px}
+.valley small{display:block;opacity:.82;font-size:14px}
+#lead{background:linear-gradient(145deg,#fffaf1,#f1e4cc);color:#22190e;border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:clamp(22px,3vw,40px);box-shadow:0 26px 64px rgba(0,0,0,.45)}
+#lead h3{font-size:clamp(25px,2.4vw,33px);color:#22190e}
+#lead .note{margin:6px 0 14px;font-size:14px;color:#6d5a3f}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+#lead label{display:block;margin-top:12px;font-size:14px;font-weight:600}
+#lead input{display:block;width:100%;min-height:48px;padding:11px 13px;margin-top:5px;border-radius:10px;background:#fff;color:#22190e;border:1px solid #d6c3a2;font:400 16px/1.4 Jost,system-ui,sans-serif}
+#lead input[aria-invalid="true"]{border-color:#b3261e;box-shadow:0 0 0 2px rgba(179,38,30,.2)}
+#lead input:focus-visible{outline:3px solid rgba(184,145,74,.45);outline-offset:1px;border-color:#b8914a}
+#lead button{margin-top:22px;width:100%;min-height:52px;border:0;border-radius:12px;background:linear-gradient(100deg,#2a2218,#0f0c08);color:#fbf4e7;font:700 17px Montserrat,sans-serif;cursor:pointer;box-shadow:0 10px 22px rgba(20,14,8,.35)}
+.ok{display:none;margin-top:14px;padding:12px 14px;background:#fff;border-left:3px solid #b8914a;border-radius:8px;font-size:15px}
+
+/* footer */
+footer{background:#090807;color:#bdb4a6;padding:56px 5vw calc(40px + env(safe-area-inset-bottom));font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:28px;max-width:1240px;margin:0 auto}
+footer h3{font:600 12.5px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+footer a{color:#fff}
+footer ul{list-style:none}footer li{margin:0}
+footer li a{display:inline-block;padding:7px 0}
+.fine{max-width:1240px;margin:28px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;line-height:1.55;color:#8f857a}
+
+@media(max-width:899px){
+  .towns{grid-template-columns:repeat(4,1fr);row-gap:18px}
+  .town b{font-size:13px}
+  .cards{grid-template-columns:1fr}
+  .lcaps{bottom:4.5vh}
+  .gets{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+  .get img{aspect-ratio:16/10}
+  .get b{padding:7px 9px;font-size:12.5px}
+  .get svg{width:17px;height:17px}
+  /* the compass sits under the chapter rail: the bottom corner belongs to the captions and their buttons */
+  .legend{top:var(--lhb,22vh);bottom:auto;right:4vw}
+  .legend .k,.legend .drag{display:none}
+  html.motion .stackx .shead{left:5vw;right:5vw;width:auto;top:2.6vh}
+  html.motion .fc{bottom:5vh}
+  .fc h3{font-size:clamp(28px,8vw,40px)}
+  .chipsx li{font-size:14px;padding:6px 11px}
+  .jon .wrap{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .area{grid-template-columns:1fr;padding:clamp(120px,30vw,200px) 5vw 60px;gap:26px}
+  .valley{text-align:center}.valley h2{margin-left:auto;margin-right:auto;font-size:clamp(34px,9vw,56px)}
+  #lead{width:min(100%,520px);margin:0 auto}
+}
+@media(max-width:899px) and (max-height:700px){.lcap .big{font-size:clamp(44px,13vw,70px)}.lcap p{font-size:17px;margin-top:6px}.gets{gap:6px}.get img{aspect-ratio:2/1}.lhead h2{font-size:24px}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.num b.w{font-size:26px}.opt{min-height:50px;font-size:15px;padding:0 14px 0 11px}.opt svg{width:22px;height:22px}}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}.nums{grid-template-columns:1fr}.num{padding:18px}.gobar{padding:12px}.gobar .btn{width:100%}}
+@media(max-width:360px){.towns{gap:8px}.town b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.gobar,.gobar.wait{transition:none}.belt .track{animation:none}.pause{display:none}.belt{white-space:normal;padding:12px 16px}.belt .track{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0}.belt span{white-space:nowrap;margin:0 14px}.belt span::before{margin-right:12px}.belt span[aria-hidden]{display:none}.lens,.lens img,.card,.opt{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo" role="note">Preview concept by Forever Gold AI. Not the official Bozeman Realty site. Search links open Bozeman Realty's live site.</div>
+
+<header>
+  <a class="brand" href="#top" aria-label="Bozeman Realty, back to the top">
+    <svg viewBox="0 0 34 26" aria-hidden="true"><path d="M1.5 23.5 L11.5 8 L16.5 15 L21.5 5.5 L32.5 23.5" fill="none" stroke="#d9b46c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 23.5 L11.5 17 L14.5 21" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span><b>Bozeman Realty</b><small>Montana real estate<span class="bc"> · since 2002</span></small></span>
+  </a>
+  <nav class="nav" aria-label="Sections"><a href="#search">Search</a><a href="#listings">Listings</a><a href="#land">The 152 acres</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+  <a class="call" href="tel:+14065810630" aria-label="Call Jon Bertelsen at Bozeman Realty, (406) 581-0630">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    <span>Call Now</span><span class="cnum">&nbsp;(406) 581-0630</span>
+  </a>
+</header>
+
+<main>
+<section class="hero" id="top" aria-label="The Gallatin Valley and the Bridger Range, live 3D">
+  <div class="stage">
+    <canvas id="valley" role="img" aria-label="Live 3D model of Bozeman, the Gallatin Valley and the Bridger Range at dusk"></canvas>
+    <img class="poster" src="img/hero-poster.webp" alt="The Gallatin Valley and the Bridger Range at dusk" fetchpriority="high">
+    <div class="knock" aria-hidden="true"><span>BOZEMAN</span></div>
+    <div class="copy" id="heroCopy">
+      <h1><span class="w1">Bozeman</span> <span class="w2">Realty</span></h1>
+      <p class="line">Your Montana Real Estate Source</p>
+      <div class="cta"><a class="btn p" href="#search">Find your place</a><a class="btn g" href="#land">Walk 152 acres in 3D</a></div>
+    </div>
+    <div class="cue" aria-hidden="true">Scroll</div>
+    <button class="hpause" type="button" aria-pressed="false" aria-label="Pause the moving valley">Pause</button>
+  </div>
+</section>
+
+<div class="strip" role="region" aria-label="Highlights">
+  <div class="belt"><div class="track">
+    <span>Residential sales</span><span>First-time home buyers</span><span>Land</span><span>Investment properties</span><span>Development</span><span>Commercial sales &amp; leasing</span><span>SW Montana since 2002</span>
+    <span aria-hidden="true">Residential sales</span><span aria-hidden="true">First-time home buyers</span><span aria-hidden="true">Land</span><span aria-hidden="true">Investment properties</span><span aria-hidden="true">Development</span><span aria-hidden="true">Commercial sales &amp; leasing</span><span aria-hidden="true">SW Montana since 2002</span>
+  </div></div>
+  <button class="pause" type="button" aria-pressed="false" aria-label="Pause the moving highlights">Pause</button>
+</div>
+
+<section class="find" id="search" aria-labelledby="find-h">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">Home search</div><h2 id="find-h">Find your place.</h2></div>
+    <div class="step rv" role="group" aria-labelledby="s1">
+      <h3 id="s1"><i>1</i>Where</h3>
+      <div class="towns" id="towns">
+        <button class="town" type="button" data-town="Bozeman" aria-pressed="true"><span class="lens"><img src="img/town-bozeman.webp" alt="" loading="lazy"></span><b>Bozeman</b></button>
+        <button class="town" type="button" data-town="Belgrade" aria-pressed="false"><span class="lens"><img src="img/town-belgrade.webp" alt="" loading="lazy"></span><b>Belgrade</b></button>
+        <button class="town" type="button" data-town="Big Sky" aria-pressed="false"><span class="lens"><img src="img/town-big-sky.webp" alt="" loading="lazy"></span><b>Big Sky</b></button>
+        <button class="town" type="button" data-town="Livingston" aria-pressed="false"><span class="lens"><img src="img/town-livingston.webp" alt="" loading="lazy"></span><b>Livingston</b></button>
+        <button class="town" type="button" data-town="Manhattan" aria-pressed="false"><span class="lens"><img src="img/town-manhattan.webp" alt="" loading="lazy"></span><b>Manhattan</b></button>
+        <button class="town" type="button" data-town="Three Forks" aria-pressed="false"><span class="lens"><img src="img/town-three-forks.webp" alt="" loading="lazy"></span><b>Three Forks</b></button>
+        <button class="town" type="button" data-town="Four Corners" aria-pressed="false"><span class="lens"><img src="img/town-four-corners.webp" alt="" loading="lazy"></span><b>Four Corners</b></button>
+        <button class="town all" type="button" data-town="" aria-pressed="false"><span class="lens"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l6-10 4 6 3-4 7 8z"/><path d="M8 10l1.6 2.6"/></svg></span><b>Anywhere</b></button>
+      </div>
+    </div>
+    <div class="step rv" role="group" aria-labelledby="s2">
+      <h3 id="s2"><i>2</i>What</h3>
+      <div class="opts" id="kinds">
+        <button class="opt" type="button" data-kind="house" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>House</button>
+        <button class="opt" type="button" data-kind="land" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l6-9 4 5 3-4 7 8z"/><path d="M2 20h20"/></svg>Land</button>
+        <button class="opt" type="button" data-kind="water" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c2 0 2-1.5 4-1.5S8 15 10 15s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 19.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M6 11l6-7 6 7"/></svg>On the water</button>
+        <button class="opt" type="button" data-kind="condo" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>Condo</button>
+        <button class="opt" type="button" data-kind="commercial" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M10 20v-6h4v6"/></svg>Commercial</button>
+        <button class="opt" type="button" data-kind="multi" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V10l6-4 6 4v11M14 21v-9l4-3 4 3v9M5 14h2M5 17h2M9 14h2M9 17h2M17 14h2M17 17h2"/></svg>Multi-family</button>
+      </div>
+    </div>
+    <div class="step rv" role="group" aria-labelledby="s3">
+      <h3 id="s3"><i>3</i>Price</h3>
+      <div class="opts" id="prices">
+        <button class="opt t" type="button" data-price="" aria-pressed="true">Any price</button>
+        <button class="opt t" type="button" data-price="0-500000" aria-pressed="false">Under $500K</button>
+        <button class="opt t" type="button" data-price="500000-1000000" aria-pressed="false">$500K–$1M</button>
+        <button class="opt t" type="button" data-price="1000000-2000000" aria-pressed="false">$1M–$2M</button>
+        <button class="opt t" type="button" data-price="2000000-" aria-pressed="false">$2M+</button>
+      </div>
+    </div>
+    <div class="step rv" role="group" aria-labelledby="s4">
+      <h3 id="s4"><i>4</i>Bedrooms</h3>
+      <div class="opts" id="beds">
+        <button class="opt t" type="button" data-beds="" aria-pressed="true">Any</button>
+        <button class="opt t" type="button" data-beds="1" aria-pressed="false">1+</button>
+        <button class="opt t" type="button" data-beds="2" aria-pressed="false">2+</button>
+        <button class="opt t" type="button" data-beds="3" aria-pressed="false">3+</button>
+        <button class="opt t" type="button" data-beds="4" aria-pressed="false">4+</button>
+      </div>
+    </div>
+    <div class="step rv">
+      <h3><i>or</i><label for="addr">Type an address, city or ZIP</label></h3>
+      <div class="typed"><input id="addr" type="search" inputmode="search" autocomplete="off" placeholder="e.g. 59715, Bear Canyon Rd, Livingston"></div>
+    </div>
+    <div class="gobar">
+      <p id="summary">Homes in Bozeman<small>Opens Bozeman Realty's live search in a new tab.</small></p>
+      <a class="btn p" id="go" href="https://bozemanrealty.com/home-search/listings" target="_blank" rel="noopener">Show me <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="listings" id="listings" aria-labelledby="lst-h">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">Listed by Jon</div><h2 id="lst-h">Walk them before you drive out.</h2></div>
+    <div class="cards">
+      <article class="card">
+        <div class="pic"><img src="img/land-card.webp" alt="Drone view of the Yellowstone River bending past the TBD Frontage Rd acreage" loading="lazy"><span class="tag">Land · For sale</span></div>
+        <div class="body">
+          <div class="price">$1,800,000</div>
+          <div class="addr">TBD Frontage Rd, Reed Point, MT 59069</div>
+          <ul class="stats">
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>152.34 ac</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2 0 2-1.5 4-1.5S8 12 10 12s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg>3,200 ft± river</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Homestead, power</li>
+          </ul>
+          <div class="acts"><a class="btn p" href="#land">Walk it in 3D</a><a class="btn g" href="https://bozemanrealty.com/properties/tbd-frontage-rd-reed-point-mt-59069-406276" target="_blank" rel="noopener">Listing</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="pic"><img src="img/creek-card.webp" alt="Bear Creek running through the wooded lot at 25 Wildcreek Trail" loading="lazy"><span class="tag">Home · For sale</span></div>
+        <div class="body">
+          <div class="price">$1,090,000</div>
+          <div class="addr">25 Wildcreek Trail, Bozeman, MT 59715</div>
+          <ul class="stats">
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.6"/></svg>4 bd</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0"/></svg>3 ba</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h4M16 4v4M20 15h-4M8 20v-4"/></svg>2,576 sq ft</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2 0 2-1.5 4-1.5S8 12 10 12s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg>450 ft± creek</li>
+          </ul>
+          <div class="acts"><a class="btn p" href="#creek">See the creek</a><a class="btn g" href="https://bozemanrealty.com/properties/2664180769397968647-25-wildcreek-trail" target="_blank" rel="noopener">Listing</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="land" id="land" aria-labelledby="land-h">
+  <div class="stage">
+    <canvas id="parcel" role="img" aria-label="Live 3D terrain of the TBD Frontage Rd acreage on the Yellowstone River, with the parcel outline and river frontage drawn on the ground"></canvas>
+    <img class="poster" src="img/land-poster.webp" alt="The TBD Frontage Rd acreage on the Yellowstone River, outlined on 3D terrain" loading="lazy">
+    <div class="shade"></div>
+    <div class="mtag" id="tagRiver">Yellowstone River</div>
+    <div class="mtag" id="tagBlm">BLM land · public records</div>
+    <div class="lhead">
+      <div class="eyebrow">TBD Frontage Rd · Reed Point</div>
+      <h2 id="land-h">152 acres on the Yellowstone.</h2>
+      <div class="lrail" aria-hidden="true"><span class="rn"><b>1</b> / 5</span><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="legend">
+      <svg class="compass" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="rgba(10,9,8,.55)" stroke="rgba(251,244,231,.55)"/><g id="needle"><path d="M20 6 L25 21 L20 18 L15 21 Z" fill="#d9b46c"/><text x="20" y="34" text-anchor="middle" font-size="9" font-family="Montserrat,sans-serif" font-weight="700" fill="#fbf4e7">N</text></g></svg>
+      <span class="k"><i style="background:#f4d28a"></i>Approximate boundary, public records</span>
+      <span class="k"><i style="background:#b8ecff"></i>River frontage</span>
+      <span class="k"><i style="background:#9df29a"></i>Public land, records</span>
+      <span class="drag">Drag to look around</span>
+    </div>
+    <div class="lcaps">
+      <div class="lcap"><span class="big"><span id="acNum">152</span><small>ac</small></span><p>The whole parcel, outlined.</p><span class="src">152.34 acres per listing. Outline from Montana cadastral records, approximate.</span></div>
+      <div class="lcap"><span class="big"><span id="ftNum">3,200</span><small>ft±</small></span><p>of Yellowstone River frontage.</p><span class="src">Per listing. The parcel's river edge measures about 3,180 ft in public records.</span></div>
+      <div class="lcap"><span class="big" style="font-size:clamp(40px,5.6vw,86px)">Public land<br>across the river.</span><span class="src">BLM parcel shown from Montana public land records.</span></div>
+      <div class="lcap"><p style="font-size:clamp(22px,2.6vw,34px);color:#fff">What comes with it</p>
+        <div class="gets">
+          <div class="get"><img src="img/get-homestead.webp" alt="Old ranch buildings and corrals among cottonwoods" loading="lazy"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Homestead, power</b></div>
+          <div class="get"><img src="img/get-pasture.webp" alt="Green pasture on the property" loading="lazy"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c0-4 1-8 3-11M10 20c0-5-1-9-3-12M12 20c0-6 2-10 5-13M17 20c0-3 1-6 3-8M2 20h20"/></svg>Productive pasture</b></div>
+          <div class="get"><img src="img/get-elk.webp" alt="Elk herd on the property" loading="lazy"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-6M12 15c-3 0-5-2-5-5M12 15c3 0 5-2 5-5M7 10V5M7 7L4 4M7 7l3-3M17 10V5M17 7l-3-3M17 7l3-3"/></svg>Elk, deer, birds</b></div>
+          <div class="get"><img src="img/get-river.webp" alt="The Yellowstone River along the property" loading="lazy"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-4 8-5 12-3l4-3v12l-4-3c-4 2-9 1-12-3z"/><path d="M8 11.5h.01"/></svg>Great fishing</b></div>
+        </div>
+        <span class="src">Per listing. Photos from the listing.</span></div>
+      <div class="lcap"><span class="big" style="font-size:clamp(46px,6.6vw,104px)">$1,800,000</span><p>TBD Frontage Rd, Reed Point, MT 59069 · MLS® 406276</p>
+        <div class="acts"><a class="btn p" href="#contact">Ask Jon about it</a><a class="btn g" href="https://bozemanrealty.com/properties/tbd-frontage-rd-reed-point-mt-59069-406276" target="_blank" rel="noopener">See the listing</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="stackx" id="creek" data-mode="fly" style="--n:4" aria-labelledby="creek-h">
+  <div class="sstage">
+    <div class="shead">
+      <div class="eyebrow">25 Wildcreek Trail · Bozeman</div>
+      <h2 id="creek-h">Bear Creek runs through the yard.</h2>
+      <div class="rail" aria-hidden="true"><span class="rn"><b>1</b> / 4</span><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+    <figure class="fr"><div class="ph"><img src="img/creek-1.webp" alt="The house at 25 Wildcreek Trail with its deck and lawn" loading="lazy"></div>
+      <figcaption class="fc"><div class="n">The home</div><h3>Ranch home on 1.62 acres</h3>
+        <ul class="chipsx"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.6"/></svg>4 bd</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0"/></svg>3 ba</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h4M16 4v4M20 15h-4M8 20v-4"/></svg>2,576 sq ft</li></ul></figcaption></figure>
+    <figure class="fr"><div class="ph"><img src="img/creek-2.webp" alt="Bear Creek running over rocks on the property" loading="lazy"></div>
+      <figcaption class="fc"><div class="n">The creek</div><h3>450 ft± of Bear Creek</h3><ul class="chipsx"><li>Per listing</li></ul></figcaption></figure>
+    <figure class="fr"><div class="ph"><img src="img/creek-3.webp" alt="The house with its driveway, garage and wraparound deck" loading="lazy"></div>
+      <figcaption class="fc"><div class="n">Outside</div><h3>Big decks, wooded lot</h3></figcaption></figure>
+    <figure class="fr"><div class="ph"><img src="img/creek-4.webp" alt="Living room with a fireplace" loading="lazy"></div>
+      <figcaption class="fc"><div class="n">$1,090,000 · MLS® 30047596</div><h3>Bear Canyon, east of town</h3>
+        <ul class="chipsx"><li>Built 1975</li><li>Ranch style</li><li>Currently a short-term rental</li></ul>
+        <div class="acts"><a class="btn p" href="#contact">Ask Jon about it</a><a class="btn g" href="https://bozemanrealty.com/properties/2664180769397968647-25-wildcreek-trail" target="_blank" rel="noopener">See the listing</a></div></figcaption></figure>
+    <p class="cnote">Listing photos.</p>
+  </div>
+</section>
+
+<section class="window" id="reviews" aria-labelledby="rev-h">
+  <div class="wstage">
+    <div class="wpane"><img src="img/window.webp" alt="" aria-hidden="true" loading="lazy"></div>
+    <div class="whead"><div class="eyebrow">Real stories, real results</div><h2 id="rev-h">In their words.</h2></div>
+    <div class="quotes">
+      <figure class="quote"><p>“He is an incredible realtor; knowledgeable, patient, and truly an expert in Bozeman real estate.”</p><b>Aimee A.</b></figure>
+      <figure class="quote"><p>“Jon made it incredibly easy from start to finish! He was quick and very responsive.”</p><b>Becky C.</b></figure>
+      <figure class="quote"><p>“Jon’s experience and knowledge were invaluable while navigating the details of my house sale. Thank you so much, Jon!”</p><b>Bill H.</b></figure>
+    </div>
+  </div>
+</section>
+
+<section class="jon" id="jon" aria-labelledby="jon-h">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Meet Jon</div>
+      <h2 id="jon-h">Jon Bertelsen</h2>
+      <p class="who">Broker &amp; Owner</p>
+      <p class="lead" style="margin-top:16px">Residential, development and commercial clients across southwest Montana.</p>
+      <div class="acts"><a class="btn p" href="tel:+14065810630" aria-label="Call Jon Bertelsen at (406) 581-0630">Call (406) 581-0630</a><a class="btn g" href="#contact">Send a note</a></div>
+    </div>
+    <div class="nums rv">
+      <div class="num"><b>2002</b><span>In real estate since</span></div>
+      <div class="num"><b>100s</b><span>of properties listed and closed in and around SW Montana</span></div>
+      <div class="num"><b class="w">Founder</b><span>Trademark Real Estate Inc.</span></div>
+      <div class="num"><b class="w">Board</b><span>Past member, REALTOR® Association Board of Directors</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="quotewrap" id="contact" aria-labelledby="formtitle">
+<div class="area">
+  <img class="abg" src="img/valley-dusk.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="atint"></div>
+  <div class="valley">
+    <div class="eyebrow">Let's get started</div>
+    <h2>Tell Jon what you're looking for.</h2>
+    <p class="lead">Buying, selling, land or a home value. One note and Jon takes it from there.</p>
+    <a class="tel" href="tel:+14065810630" aria-label="Call Jon Bertelsen at Bozeman Realty, (406) 581-0630"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>(406) 581-0630</a>
+    <small>804 N 19th Ave Ste 2B, Bozeman</small>
+  </div>
+  <form id="lead" action="javascript:void(0)" novalidate aria-labelledby="formtitle">
+    <h3 id="formtitle">Let's connect</h3>
+    <p class="note">Demo only. Use sample details. Nothing is sent.</p>
+    <div class="grid2">
+      <label for="fn">First name<input id="fn" name="first_name" autocomplete="given-name" required></label>
+      <label for="ln">Last name<input id="ln" name="last_name" autocomplete="family-name" required></label>
+      <label for="em">Email<input id="em" name="email" type="email" autocomplete="email" required></label>
+      <label for="ph">Phone<input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    </div>
+    <button type="submit">Send to Jon</button>
+    <div class="ok" id="ok" role="status">Demo only. On the live site this goes straight to Jon at Bozeman Realty.</div>
+  </form>
+</div>
+</section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div><h3>Bozeman Realty</h3><p>804 N 19th Ave Ste 2B<br>Bozeman, MT 59718</p></div>
+    <div><h3>Jon Bertelsen</h3><p>Broker &amp; Owner</p><p><a href="tel:+14065810630" aria-label="Call Jon Bertelsen at (406) 581-0630">(406) 581-0630</a></p><p>License RRE-BRO-LIC-12833</p></div>
+    <div><h3>Austin Sprenger</h3><p><a href="tel:+14066003086" aria-label="Call Austin Sprenger at (406) 600-3086">(406) 600-3086</a></p></div>
+    <div><h3>On this page</h3><ul><li><a href="#search">Search</a></li><li><a href="#listings">Listings</a></li><li><a href="#land">The 152 acres</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h3>Resources</h3><p class="sr">These links open Bozeman Realty pages in a new tab.</p><ul><li><a href="https://bozemanrealty.com/home-valuation" target="_blank" rel="noopener">Home valuation</a></li><li><a href="https://bozemanrealty.com/buyers" target="_blank" rel="noopener">Buyer&#39;s guide</a></li><li><a href="https://bozemanrealty.com/sellers" target="_blank" rel="noopener">Seller&#39;s guide</a></li><li><a href="https://bozemanrealty.com/mortgage-calculator" target="_blank" rel="noopener">Mortgage calculator</a></li><li><a href="https://bozemanrealty.com/neighborhoods" target="_blank" rel="noopener">Neighborhoods</a></li><li><a href="https://bozemanrealty.com/blog" target="_blank" rel="noopener">Blog</a></li><li><a href="https://www.instagram.com/bozemanrealty/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  </div>
+  <p class="fine">All information is deemed reliable but not guaranteed and should be independently reviewed and verified. Listing details and photos: Bozeman Realty listings, MLS® 406276 and 30047596. 3D terrain: AWS Terrain Tiles and USGS The National Map imagery (public domain). Parcel outline and public land: Montana State Library cadastral and public lands data, approximate. Concept preview by Forever Gold AI. Not the official Bozeman Realty site.</p>
+</footer>
+
+<script src="terrain/gallatin.js"></script>
+<script src="terrain/reedpoint.js"></script>
+<script>
+(function(){
+  'use strict';
+  var html=document.documentElement,mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Phones held sideways (and other very short screens) cannot fit the pinned scenes: they get the plain layout.
+  var shortMq=window.matchMedia('(orientation: landscape) and (max-height: 500px)');
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+  function clamp(v,a,b){return v<a?a:v>b?b:v}
+  function band(p,a,b){return clamp((p-a)/(b-a),0,1)}
+  function ease(t){return t*t*(3-2*t)}
+  function lerp(a,b,t){return a+(b-a)*t}
+  function lerp3(a,b,t){return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}
+  var still=true,hh=64,header=$('header'),dirty=true,ticking=false;
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+
+  /* ---------- small matrix kit (column-major, WebGL order) ---------- */
+  function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
+  function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+  function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+  function norm(a){var l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l]}
+  function persp(fov,a,n,f){var t=1/Math.tan(fov/2),r=1/(n-f);return [t/a,0,0,0,0,t,0,0,0,0,(f+n)*r,-1,0,0,2*f*n*r,0]}
+  function look(e,c){var z=norm(sub(e,c)),x=norm(cross([0,1,0],z)),y=cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]}
+  function mul(a,b){var o=new Float32Array(16),c,r,k,s;for(c=0;c<4;c++)for(r=0;r<4;r++){s=0;for(k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o}
+
+  /* ---------- real terrain: public elevation + USGS imagery, one WebGL heightfield ----------
+     o: {tex, ov, exag, dprMax, fog:[r,g,b], fogd, warm, sun:[x,y,z], onfail} */
+  function Terrain(cv,name,o){
+    var T=(window.FGA_TERRAIN||{})[name];if(!T||!cv)return null;
+    var gl=null,v2=false;
+    try{gl=cv.getContext('webgl2',{antialias:true,alpha:true});v2=!!gl;if(!gl)gl=cv.getContext('webgl',{antialias:true,alpha:true})}catch(e){gl=null}
+    if(!gl)return null;
+    var R={ready:false,M:null,W:0,H:0},asp=T.hm/T.wm,ex=o.exag||1.5,sc=(T.hi-T.lo)/T.wm*ex,prog=null,loc={},count=0,hasOv=0,hasCore=0;
+    var bin=atob(T.data),by=new Uint8Array(bin.length),i;for(i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);
+    var Z=new Uint16Array(by.buffer),g=T.georef;
+    function hgt(u,v){
+      u=clamp(u,0,1)*(T.w-1);v=clamp(v,0,1)*(T.h-1);
+      var x=Math.floor(u),y=Math.floor(v),x1=Math.min(x+1,T.w-1),y1=Math.min(y+1,T.h-1),fx=u-x,fy=v-y;
+      return ((Z[y*T.w+x]*(1-fx)+Z[y*T.w+x1]*fx)*(1-fy)+(Z[y1*T.w+x]*(1-fx)+Z[y1*T.w+x1]*fx)*fy)/65535*sc;
+    }
+    function uv(lon,lat){var n=Math.pow(2,g.z),r=lat*Math.PI/180;return [((lon+180)/360*n-g.fx0)/(g.fx1-g.fx0),((1-Math.asinh(Math.tan(r))/Math.PI)/2*n-g.fy0)/(g.fy1-g.fy0)]}
+    R.uv=uv;R.asp=asp;
+    // lon, lat, metres above the (exaggerated) ground -> mesh xyz; 1 mesh unit = the area's width
+    R.at=function(lon,lat,agl){var q=uv(lon,lat);return [q[0]-.5,hgt(q[0],q[1])+(agl||0)/T.wm,(q[1]-.5)*asp]};
+    R.ground=function(p){return hgt(p[0]+.5,p[2]/asp+.5)};
+    function shader(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s}
+    function texture(url,unit,raw,done){
+      var im=new Image();im.decoding='async';
+      im.onload=function(){
+        if(gl.isContextLost())return;
+        var src=im,mx=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),o.small?2048:4096),big=Math.max(im.naturalWidth,im.naturalHeight);
+        if(big>mx){var k=mx/big,c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);src=c}
+        var tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tx);
+        gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,raw?gl.NONE:gl.BROWSER_DEFAULT_WEBGL);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);
+        var w=src.width,h=src.height,pot=!(w&(w-1))&&!(h&(h-1));
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+        if(v2||pot){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
+        else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+        var an=gl.getExtension('EXT_texture_filter_anisotropic')||gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+        if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+        done();
+      };
+      im.onerror=function(){if(unit===0&&o.onfail)o.onfail()};
+      im.src=url;
+    }
+    function init(){
+      var w=T.w,h=T.h,V=new Float32Array(w*h*6),I=new Uint16Array((w-1)*(h-1)*6),k=0,m=0,dx=1/(w-1),dz=asp/(h-1),x,y;
+      for(y=0;y<h;y++)for(x=0;x<w;x++){
+        var e=Z[y*w+x]/65535*sc,el=Z[y*w+Math.max(x-1,0)]/65535*sc,er=Z[y*w+Math.min(x+1,w-1)]/65535*sc,
+            eu=Z[Math.max(y-1,0)*w+x]/65535*sc,ed=Z[Math.min(y+1,h-1)*w+x]/65535*sc,
+            nx=-(er-el)/(2*dx),nz=-(ed-eu)/(2*dz),nl=Math.hypot(nx,1,nz);
+        V[k++]=x*dx-.5;V[k++]=e;V[k++]=y*dz-asp/2;V[k++]=nx/nl;V[k++]=1/nl;V[k++]=nz/nl;
+        if(x<w-1&&y<h-1){var a=y*w+x;I[m++]=a;I[m++]=a+w;I[m++]=a+1;I[m++]=a+1;I[m++]=a+w;I[m++]=a+w+1}
+      }
+      var VS='attribute vec3 p;attribute vec3 n;uniform mat4 m;uniform vec3 e;uniform float asp;varying vec2 u;varying vec3 q;varying float d;void main(){u=vec2(p.x+.5,p.z/asp+.5);q=n;d=distance(p,e);gl_Position=m*vec4(p,1.);}';
+      var FS=[
+        '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n',
+        'varying vec2 u;varying vec3 q;varying float d;',
+        'uniform sampler2D t;uniform sampler2D ov;uniform sampler2D t2;uniform float hasOv;uniform float hasCore;uniform vec4 inb;',
+        'uniform vec3 sun;uniform vec3 fogc;uniform float fogd;uniform float warm;',
+        'uniform float draw;uniform float front;uniform vec2 fa;uniform vec2 fb;uniform float glow;uniform float lw;uniform float hw;',
+        // the sharp core imagery (and the parcel overlay) live in their own uv space inside the wide context ring
+        'void main(){vec2 ui=clamp((u-inb.xy)/(inb.zw-inb.xy),0.,1.);vec2 uj=(u-inb.xy)/(inb.zw-inb.xy);',
+        'float ci=hasCore*smoothstep(0.,.05,min(min(uj.x,1.-uj.x),min(uj.y,1.-uj.y)));',
+        'vec3 c=mix(texture2D(t,u).rgb,texture2D(t2,ui).rgb,ci);float s=max(0.,dot(normalize(q),sun));',
+        'vec3 l=c*(.5+.82*s);l=mix(l,l*vec3(1.13,.97,.8),warm);l=mix(l*vec3(.78,.85,1.06),l,.45+.55*smoothstep(0.,.55,s));',
+        // overlay R = signed distance to the nearest outline (128 = on it, 16 texels each way): a crisp line of
+        // lw screen pixels plus a soft glow, whatever the camera distance. G = parcel position / public land, B = frontage.
+        'if(hasOv>.5){vec3 o=texture2D(ov,ui).rgb;float pb=o.g;float sd=(o.r*255.-128.)/127.*16.;float ad=abs(sd);',
+        '\n#ifdef DERIV\nfloat dp=ad/max(fwidth(sd),.0005);\n#else\nfloat dp=ad*2.;\n#endif\n',
+        'float ln=1.-smoothstep(lw-.75,lw+.75,dp);float lf=1.-smoothstep(1.7*lw-.75,1.7*lw+.75,dp);',
+        'float hl=exp(-dp*dp/(hw*hw))*(1.-smoothstep(9.,16.,ad));',
+        'float pa=clamp((draw-.84)/.16,0.,1.);float onP=step(.003,pb)*step(pb,draw)*step(pb,.86);float onL=step(.89,pb)*step(pb,.95)*pa;',
+        'vec2 ab=fb-fa;float tt=dot(u-fa,ab)/dot(ab,ab);float onF=step(.5,o.b)*step(tt,front);',
+        'l=mix(l,l*vec3(.8,1.12,.8)+vec3(.03,.07,.03),onL*step(0.,sd)*.6*glow);',
+        'float g=onP*(1.-onF);l=mix(l,vec3(1.,.86,.55),ln*g*glow);l+=vec3(1.,.72,.32)*hl*g*.5*glow;',
+        'l=mix(l,vec3(.62,.96,.6),ln*onL*glow);l+=vec3(.35,.9,.4)*hl*onL*.35*glow;',
+        'l=mix(l,vec3(.62,.9,1.),lf*onF*glow);l+=vec3(.4,.75,1.)*hl*onF*.42*glow;}',
+        'float mind=min(min(u.x,1.-u.x),min(u.y,1.-u.y));float fe=1.-smoothstep(0.,.14,mind);',
+        'float f=clamp(1.-exp(-d*d*fogd),0.,1.);vec3 col=mix(mix(l,fogc,f),fogc,fe*.92);',
+        'float edge=smoothstep(0.,.012,mind);gl_FragColor=vec4(col*edge,edge);}'
+      ].join('');
+      // outlines are drawn a constant width on screen with fwidth(); where derivatives are missing, the plain build still runs
+      // (WebGL2 refuses the derivatives extension in old-style shaders, so there the same code runs as GLSL ES 3.00)
+      function link(vs,fs){var pg=gl.createProgram();gl.attachShader(pg,shader(gl.VERTEX_SHADER,vs));gl.attachShader(pg,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pg);return gl.getProgramParameter(pg,gl.LINK_STATUS)?pg:null}
+      var D='#define DERIV 1\n';
+      prog=v2?link('#version 300 es\n'+VS.replace(/attribute /g,'in ').replace(/varying /g,'out '),
+                   '#version 300 es\n'+D+FS.replace('varying vec2 u;varying vec3 q;varying float d;','in vec2 u;in vec3 q;in float d;out vec4 fragColor;').replace(/texture2D\(/g,'texture(').replace('gl_FragColor','fragColor'))
+             :(gl.getExtension('OES_standard_derivatives')&&link(VS,'#extension GL_OES_standard_derivatives : enable\n'+D+FS))||null;
+      R.deriv=!!prog;if(!prog)prog=link(VS,FS);
+      if(!prog)return false;
+      gl.useProgram(prog);count=I.length;
+      gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,V,gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);
+      [['p',0],['n',12]].forEach(function(a){var l=gl.getAttribLocation(prog,a[0]);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,24,a[1])});
+      ['m','e','asp','t','ov','t2','hasOv','hasCore','inb','sun','fogc','fogd','warm','draw','front','fa','fb','glow','lw','hw'].forEach(function(n){loc[n]=gl.getUniformLocation(prog,n)});
+      gl.uniform1i(loc.t,0);gl.uniform1i(loc.ov,1);gl.uniform1i(loc.t2,2);gl.uniform1f(loc.asp,asp);gl.uniform4fv(loc.inb,T.core||[0,0,1,1]);
+      gl.uniform3fv(loc.sun,norm(o.sun||[-.8,.34,-.2]));gl.uniform3fv(loc.fogc,o.fog||[.85,.66,.55]);gl.uniform1f(loc.fogd,o.fogd||1.2);gl.uniform1f(loc.warm,o.warm==null?.5:o.warm);
+      gl.uniform1f(loc.hasOv,0);hasOv=0;hasCore=0;
+      gl.enable(gl.DEPTH_TEST);
+      texture(o.tex,0,false,function(){R.ready=true;if(o.onready)o.onready()});
+      if(o.ov)texture(o.ov,1,true,function(){hasOv=1;if(o.onready)o.onready()});
+      if(o.core&&T.core)texture(o.core,2,false,function(){hasCore=1;if(o.onready)o.onready()});
+      return true;
+    }
+    R.draw=function(eye,tgt,fov,u){
+      var W=cv.clientWidth,H=cv.clientHeight;if(!W||!H||gl.isContextLost())return;
+      var dpr=Math.min(window.devicePixelRatio||1,o.dprMax||1.5),cw=Math.round(W*dpr),ch=Math.round(H*dpr);
+      if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
+      var gy=R.ground(eye)+(o.clear||.003);if(eye[1]<gy)eye=[eye[0],gy,eye[2]];
+      R.M=mul(persp(fov*Math.PI/180,W/H,o.near||.002,o.far||4),look(eye,tgt));R.W=W;R.H=H;R.eye=eye;R.tgt=tgt;
+      var hz=50*(1-((eye[1]-tgt[1])/(Math.hypot(tgt[0]-eye[0],tgt[2]-eye[2])||1e-6))/Math.tan(fov*Math.PI/360));
+      if(o.sky&&Math.abs(hz-(R.hz||-999))>.15){R.hz=hz;o.sky.style.setProperty('--hz',hz.toFixed(1)+'%')}
+      gl.viewport(0,0,cw,ch);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      if(!R.ready)return;
+      gl.useProgram(prog);
+      gl.uniformMatrix4fv(loc.m,false,R.M);gl.uniform3fv(loc.e,eye);gl.uniform1f(loc.hasOv,hasOv);gl.uniform1f(loc.hasCore,hasCore);
+      u=u||{};gl.uniform1f(loc.fogd,(o.fogd||1.2)*(u.fogk||1));gl.uniform1f(loc.draw,u.draw||0);gl.uniform1f(loc.front,u.front||0);gl.uniform1f(loc.glow,u.glow==null?1:u.glow);
+      gl.uniform2fv(loc.fa,u.fa||[0,0]);gl.uniform2fv(loc.fb,u.fb||[1,1]);gl.uniform1f(loc.lw,(o.lw||1.25)*dpr);gl.uniform1f(loc.hw,(o.hw||6.5)*dpr);
+      gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
+    };
+    R.project=function(p){
+      var M=R.M;if(!M)return null;
+      var x=M[0]*p[0]+M[4]*p[1]+M[8]*p[2]+M[12],y=M[1]*p[0]+M[5]*p[1]+M[9]*p[2]+M[13],w=M[3]*p[0]+M[7]*p[1]+M[11]*p[2]+M[15];
+      if(w<=1e-4)return null;return [(x/w+1)/2*R.W,(1-y/w)/2*R.H];
+    };
+    cv.addEventListener('webglcontextlost',function(e){e.preventDefault();R.ready=false;if(o.onfail)o.onfail()});
+    cv.addEventListener('webglcontextrestored',function(){if(init()&&o.onrestore)o.onrestore()});
+    if(!init())return null;
+    return R;
+  }
+  var small=Math.min(screen.width,screen.height)<700||(navigator.deviceMemory&&navigator.deviceMemory<4);
+
+  /* ---------- demo form: validates, never transmits ---------- */
+  var form=$('#lead'),ok=$('#ok');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var rq=$$('[required]',form),bad=rq.filter(function(i){var v=i.value.trim();return !v||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))});
+    rq.forEach(function(i){i.removeAttribute('aria-invalid')});
+    if(bad.length){bad.forEach(function(i){i.setAttribute('aria-invalid','true')});bad[0].focus();ok.style.display='none';return}
+    ok.style.display='block';
+  });
+
+  /* ---------- highlights belt pause ---------- */
+  var strip=$('.strip'),pauseBtn=$('.pause',strip);
+  pauseBtn.addEventListener('click',function(){
+    var on=strip.classList.toggle('paused');
+    pauseBtn.setAttribute('aria-pressed',String(on));pauseBtn.textContent=on?'Play':'Pause';
+  });
+
+  /* ---------- find your place: every choice is a button; the link opens their live search ---------- */
+  var BASE='https://bozemanrealty.com/home-search/listings',pick={town:'Bozeman',kind:'',price:'',beds:''};
+  // their search reads list filters as JSON arrays, propertyType=["LAND"]; a bare LAND is ignored. Waterfront needs both keys their own toggle writes. Checked live 2026-12-23.
+  var KIND={house:[[['propertyType','["RESIDENTIAL"]']],'Homes'],land:[[['propertyType','["LAND"]']],'Land'],water:[[['hasWaterfront','true'],['propertyFeatures','["lp_has_waterfront"]']],'Waterfront'],condo:[[['propertyType','["CONDO"]']],'Condos'],commercial:[[['propertyType','["COMMERCIAL"]']],'Commercial'],multi:[[['propertyType','["MULTI_FAMILY"]']],'Multi-family']};
+  // the region ids their own neighborhood cards link with: a region filters the results; place/cityName only change the heading. Checked live 2026-12-23.
+  var REGION={'Bozeman':'39e4785b-e2d0-4d0a-ad85-5e61a65c8061','Belgrade':'694da2f4-372a-4089-83cb-3f8531762a0c','Big Sky':'4a338015-d99b-4af0-9140-7378f2c97008','Livingston':'dffb70df-8023-4980-8b95-bf898c86ac4d','Manhattan':'37dab9dc-6f5b-47e7-a630-063b57f44451','Three Forks':'ee69b37b-3ee3-4515-9344-a6297e374a82','Four Corners':'f3816ae4-3c15-4629-be59-a98bb379ec9c'};
+  var PRICE={'0-500000':'under $500K','500000-1000000':'$500K–$1M','1000000-2000000':'$1M–$2M','2000000-':'$2M+'};
+  var go=$('#go'),summary=$('#summary'),addr=$('#addr'),bedBtns=$$('#beds .opt'),gobar=$('.gobar'),findH=$('#find-h'),gobarH=gobar.offsetHeight,gOn=null;
+  function choose(group,attr,btn){
+    $$(group+' [aria-pressed]').forEach(function(b){b.setAttribute('aria-pressed',String(b===btn))});
+  }
+  function build(){
+    var q=[],typed=addr.value.trim(),k=KIND[pick.kind],where;
+    if(typed){q.push(['omnibox',typed]);where=typed}
+    else if(pick.town){var rid=REGION[pick.town];if(rid)q.push(['regions','[{"regionId":"'+rid+'"}]']);else q.push(['omnibox',pick.town+', MT, USA'],['place',pick.town],['cityName',pick.town],['stateName','MT'],['search_type','place']);where=pick.town}
+    else where='southwest Montana';
+    if(k)k[0].forEach(function(p){q.push(p)});
+    if(pick.price){var pr=pick.price.split('-');if(+pr[0])q.push(['priceMin',pr[0]]);if(pr[1])q.push(['priceMax',pr[1]])}
+    var noBeds=pick.kind==='land'||pick.kind==='commercial';
+    bedBtns.forEach(function(b){b.disabled=noBeds&&b.getAttribute('data-beds')!==''});
+    if(pick.beds&&!noBeds)q.push(['bedroomsMin',pick.beds]);
+    go.href=q.length?BASE+'?'+q.map(function(p){return encodeURIComponent(p[0])+'='+encodeURIComponent(p[1])}).join('&'):BASE;
+    var what=k?k[1]:'Homes',bits=[what+' in '+where];
+    if(pick.price)bits.push(PRICE[pick.price]);if(pick.beds&&!noBeds)bits.push(pick.beds+'+ bedrooms');
+    summary.firstChild.nodeValue=bits.join(' · ');
+    gobarH=gobar.offsetHeight;
+  }
+  $$('#towns .town').forEach(function(b){b.addEventListener('click',function(){pick.town=b.getAttribute('data-town');choose('#towns','',b);addr.value='';build()})});
+  $$('#kinds .opt').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-kind'),on=pick.kind===v;pick.kind=on?'':v;$$('#kinds .opt').forEach(function(x){x.setAttribute('aria-pressed',String(!on&&x===b))});if(pick.kind==='land'||pick.kind==='commercial'){pick.beds='';choose('#beds','',bedBtns[0])}build()})});
+  $$('#prices .opt').forEach(function(b){b.addEventListener('click',function(){pick.price=b.getAttribute('data-price');choose('#prices','',b);build()})});
+  bedBtns.forEach(function(b){b.addEventListener('click',function(){pick.beds=b.getAttribute('data-beds');choose('#beds','',b);build()})});
+  addr.addEventListener('input',build);
+  addr.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go.click()}});
+  build();
+  // the round aerial tiles lean toward the pointer
+  var towns=$('#towns'),lenses=$$('.lens',towns);
+  towns.addEventListener('pointermove',function(e){
+    if(still||e.pointerType!=='mouse')return;
+    lenses.forEach(function(l){var r=l.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.height;
+      l.style.setProperty('--ry',clamp(dx*14,-16,16).toFixed(1)+'deg');l.style.setProperty('--rx',clamp(-dy*14,-16,16).toFixed(1)+'deg')});
+  });
+  towns.addEventListener('pointerleave',function(){lenses.forEach(function(l){l.style.removeProperty('--rx');l.style.removeProperty('--ry')})});
+
+  /* ---------- listing cards: rise in depth with the scroll, lean toward the pointer ---------- */
+  var cards=$$('.card'),lastCards=-1;
+  cards.forEach(function(c){
+    c.addEventListener('pointermove',function(e){if(still||e.pointerType!=='mouse')return;var r=c.getBoundingClientRect();
+      c.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*10).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*8).toFixed(2)+'deg')});
+    c.addEventListener('pointerleave',function(){c.style.removeProperty('--rx');c.style.removeProperty('--ry')});
+  });
+  function cardsFrame(tops,vh){
+    cards.forEach(function(c,i){var e=ease(clamp((vh-tops[i])/(vh*.55)-i*.12,0,1));
+      c.style.setProperty('--ty',((1-e)*70).toFixed(1)+'px');c.style.setProperty('--s',(.93+.07*e).toFixed(4))});
+  }
+
+  /* ---------- hero: the valley through the letters ---------- */
+  var hero=$('#top'),hStage=$('.stage',hero),knock=$('.knock',hero),hcopy=$('#heroCopy'),cue=$('.cue',hero),hpause=$('.hpause',hero);
+  var VAL=null,drift=true,heroP=0,lastHeroDraw=0,heroVisible=true,t0=performance.now();
+  // camera, as [lon, lat, metres above ground]: from high over the valley south-west of Bozeman toward the Bridger Range
+  var HE0=[-111.100,45.625,1300],HT0=[-111.036,45.670,0],HE1=[-111.045,45.672,650],HT1=[-110.925,45.805,1000];
+  function heroDraw(now){
+    if(!VAL)return;
+    var p=ease(heroP),t=(now-t0)/1000,sw=drift&&!still?1:0;
+    var e=lerp3(HE0,HE1,p),c=lerp3(HT0,HT1,p);
+    var E=VAL.at(e[0]+sw*Math.sin(t*.06)*.006,e[1]+sw*Math.sin(t*.045)*.003,e[2]+sw*Math.sin(t*.05)*60),C=VAL.at(c[0]+sw*Math.sin(t*.05+1)*.004,c[1],c[2]);
+    var W=hStage.clientWidth,H=hStage.clientHeight;
+    VAL.draw(E,C,H>W?66:50,{});
+    lastHeroDraw=now;
+  }
+  function initHero(){
+    if(VAL||still)return;
+    VAL=Terrain($('#valley'),'gallatin',{sky:hStage,tex:'terrain/gallatin.webp',exag:1.35,dprMax:small?2:1.5,small:small,fog:[.88,.64,.52],fogd:.7,warm:.7,sun:[-.82,.32,-.28],near:.0015,far:3,
+      onready:function(){hero.classList.remove('nogl');dirty=true;req()},onfail:function(){hero.classList.add('nogl')},onrestore:function(){dirty=true;req()}});
+    if(!VAL)hero.classList.add('nogl');
+  }
+  hpause.addEventListener('click',function(){drift=!drift;hpause.setAttribute('aria-pressed',String(!drift));hpause.textContent=drift?'Pause':'Play';if(drift)loop()});
+  // the drift: a slow drone hover, about 30 frames a second, only while the hero is on screen
+  var looping=false;
+  function loop(){
+    if(looping)return;looping=true;
+    (function tick(now){
+      if(!drift||still||!heroVisible||!VAL||document.hidden){looping=false;return}
+      if(now-lastHeroDraw>32)heroDraw(now);
+      requestAnimationFrame(tick);
+    })(performance.now());
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)loop()});
+
+  /* ---------- the 152 acres: the parcel draws itself on real terrain ---------- */
+  var land=$('#land'),lStage=$('.stage',land),pcv=$('#parcel'),lcaps=$$('.lcap',land),gets=$$('.get',land),lticks=$$('.lrail i',land),lnum=$('.lrail b',land);
+  var acNum=$('#acNum'),ftNum=$('#ftNum'),tagRiver=$('#tagRiver'),tagBlm=$('#tagBlm'),needle=$('#needle'),lhead=$('.lhead',land),legend=$('.legend',land);
+  var PAR=null,landP=-1,yaw=0,landStarted=false;
+  // keys: [eye lon, lat, m above ground], [target lon, lat, m], scroll position
+  var LK=[
+    [[-109.5200,45.6840,1300],[-109.4910,45.7067,0],0],
+    [[-109.5040,45.6930,800],[-109.4910,45.7067,0],.13], // chapter 1 aims at the parcel's centre (bbox), so the whole outline is framed
+    [[-109.4990,45.7140,320],[-109.4840,45.7031,0],.31],
+    [[-109.4962,45.7038,260],[-109.4829,45.7074,40],.5],
+    [[-109.4990,45.7090,240],[-109.4872,45.7036,0],.7],
+    [[-109.4895,45.6850,1400],[-109.4895,45.7063,0],.93],
+    [[-109.4895,45.6850,1400],[-109.4895,45.7063,0],1]
+  ];
+  var LB=[0,.2,.42,.6,.82,1]; // chapter boundaries (captions hand off in turn)
+  var FA=null,FB=null,RIVER=null,BLM=null;
+  function initLand(){
+    if(PAR||still)return;
+    PAR=Terrain(pcv,'reedpoint',{sky:lStage,tex:'terrain/reedpoint.webp',core:'terrain/reedpoint-core.webp',ov:'terrain/reedpoint-ov.png',exag:1.25,dprMax:small?2:1.5,small:small,fog:[.86,.68,.56],fogd:3.2,warm:.55,sun:[-.78,.42,-.3],near:.0008,far:2.2,
+      onready:function(){land.classList.remove('nogl');landP=-1;dirty=true;req()},onfail:function(){land.classList.add('nogl')},onrestore:function(){landP=-1;dirty=true;req()}});
+    if(!PAR){land.classList.add('nogl');return}
+    FA=PAR.uv(-109.49083,45.710333);FB=PAR.uv(-109.484074,45.703119);
+    RIVER=[-109.4866,45.7073];BLM=[-109.482867,45.707414];
+  }
+  function camAt(p){
+    var i=0;while(i<LK.length-2&&p>LK[i+1][2])i++;
+    var q=ease(band(p,LK[i][2],LK[i+1][2]));
+    return [lerp3(LK[i][0],LK[i+1][0],q),lerp3(LK[i][1],LK[i+1][1],q)];
+  }
+  // a map label never covers words: it steps aside while it would sit on the heading or a visible caption
+  // (390x664: the river label landed on "What comes with it"; the phone sweep caught it)
+  function boxIn(el,sr){var r=el.getBoundingClientRect();return [r.left-sr.left-6,r.top-sr.top-6,r.right-sr.left+6,r.bottom-sr.top+6]}
+  function tagAt(el,ll,agl,show,avoid){
+    if(!show){el.style.opacity='0';return}
+    var s=PAR.project(PAR.at(ll[0],ll[1],agl));
+    if(!s||s[0]<16||s[0]>PAR.W-16||s[1]<80||s[1]>PAR.H-40){el.style.opacity='0';return}
+    var bw=el.offsetWidth,bx=clamp(s[0]-bw/2,8,PAR.W-bw-8),by=s[1]-el.offsetHeight-16; // label stays on screen; its stem still points at the spot
+    if(avoid&&avoid.some(function(b){return bx<b[2]&&bx+bw>b[0]&&by<b[3]&&s[1]>b[1]})){el.style.opacity='0';return}
+    el.style.opacity='1';el.style.setProperty('--sx',(s[0]-bx).toFixed(1)+'px');el.style.transform='translate('+bx.toFixed(1)+'px,'+(s[1]-el.offsetHeight-16).toFixed(1)+'px)';
+  }
+  function landFrame(p){
+    // captions: the old one leaves before the new one arrives
+    var k=0;while(k<lcaps.length-1&&p>=LB[k+1])k++;
+    var capV=[];
+    lcaps.forEach(function(c,i){
+      var a=LB[i],b=LB[i+1],inn=i===0?1:ease(band(p,a,a+.035)),out=i===lcaps.length-1?0:ease(band(p,b-.035,b)),v=inn*(1-out);capV[i]=v;
+      c.style.opacity=v.toFixed(3);c.style.transform='translateY('+((1-inn)*20-out*20).toFixed(1)+'px)';
+      c.style.visibility=v>0?'visible':'hidden';
+    });
+    lnum.textContent=String(k+1);lticks.forEach(function(t,j){t.classList.toggle('on',j<=k)});
+    var dr=band(p,.02,.15)*.8+band(p,.46,.54)*.2,fr=band(p,.22,.36);
+    acNum.textContent=String(Math.round(152*ease(band(p,.02,.15))));
+    ftNum.textContent=Math.round(3200*ease(fr)).toLocaleString('en-US');
+    // the tiles stand up from their own bottom edge: a tilt and a scale never leave the tile's box, so they cannot slide over the source line under them (a 28px rise did, at 360x720)
+    gets.forEach(function(g,j){var s=ease(band(p,.615+j*.03,.665+j*.03));g.style.opacity=s.toFixed(3);g.style.transform='perspective(700px) rotateX('+((1-s)*28).toFixed(2)+'deg) scale('+(.94+.06*s).toFixed(4)+')'});
+    // the compass steps aside while a caption reaches it (a tall caption on a short phone); runs over the stills too
+    var sr=lStage.getBoundingClientRect(),lb=boxIn(legend,sr),lv=0,avoid=[boxIn(lhead,sr),lb];
+    lcaps.forEach(function(c,i){if(capV[i]>.05){var b=boxIn(c,sr);avoid.push(b);if(lb[0]<b[2]&&lb[2]>b[0]&&lb[1]<b[3]&&lb[3]>b[1])lv=Math.max(lv,capV[i])}});
+    legend.style.opacity=lv?(1-lv).toFixed(3):'';
+    if(!PAR||!PAR.ready)return;
+    var cam=camAt(p),e=cam[0],c=cam[1],E=PAR.at(e[0],e[1],e[2]),C=PAR.at(c[0],c[1],c[2]);
+    if(yaw){var o=sub(E,C),cs=Math.cos(yaw),sn=Math.sin(yaw);E=[C[0]+o[0]*cs-o[2]*sn,E[1],C[2]+o[0]*sn+o[2]*cs]}
+    var W=lStage.clientWidth,H=lStage.clientHeight,fov=H>W?62:46;
+    // portrait: in the final overview, tip the camera down a little so the parcel sits above the price block
+    if(H>W){var tl=.24*ease(band(p,LB[4],LB[4]+.1));C=[C[0]+(E[0]-C[0])*tl,C[1],C[2]+(E[2]-C[2])*tl]}
+    // narrow screens: back the camera off while the whole parcel is the subject (chapter 1), so it fits the frame;
+    // fog thins by the same factor squared, so the parcel is no hazier than on desktop
+    var kf=clamp(Math.pow(.749/(Math.tan(fov*Math.PI/360)*W/H),.56),1,1.75),k=1+(kf-1)*(1-ease(band(p,.18,.3)));
+    if(k>1.001)E=[C[0]+(E[0]-C[0])*k,C[1]+(E[1]-C[1])*k,C[2]+(E[2]-C[2])*k];
+    PAR.draw(E,C,fov,{draw:dr,front:fr,fa:FA,fb:FB,glow:1,fogk:1/(k*k)});
+    tagAt(tagRiver,RIVER,25,p>.2&&p<LB[4]+.02,avoid); // off for the final overview: it sat on the frontage line
+    tagAt(tagBlm,BLM,40,dr>.95&&p<.6,avoid);
+    var a=PAR.project(C),b=PAR.project([C[0],C[1],C[2]-.05]);
+    if(a&&b)needle.setAttribute('transform','rotate('+(Math.atan2(b[0]-a[0],a[1]-b[1])*180/Math.PI).toFixed(1)+' 20 20)');
+  }
+  var drag=null;
+  pcv.addEventListener('pointerdown',function(e){if(still)return;drag=[e.clientX,e.clientY,yaw,false];pcv.style.cursor='grabbing'});
+  pcv.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+    if(!drag[3]){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){drag=null;return}drag[3]=true;try{pcv.setPointerCapture(e.pointerId)}catch(x){}}
+    yaw=clamp(drag[2]+dx/Math.max(320,pcv.clientWidth)*2.2,-1.1,1.1);landP=-1;dirty=true;req()});
+  function endDrag(){drag=null;pcv.style.cursor=''}
+  pcv.addEventListener('pointerup',endDrag);pcv.addEventListener('pointercancel',endDrag);
+
+  /* ---------- the creek house: scroll-linked stack (assets/scroll-engine.js), flying mode ---------- */
+  var FW=.22;
+  function Stack(el){
+    var mode=el.getAttribute('data-mode'),st=$('.sstage',el),frs=$$('.fr',el),n=frs.length;
+    var imgs=frs.map(function(f){return $('img',f)}),caps=frs.map(function(f){return $('.fc',f)});
+    var ticks=$$('.rail i',el),num=$('.rail b',el),last=-1,on=-1,started=false;
+    function start(){if(started)return;started=true;imgs.forEach(function(m){m.loading='eager'})}
+    function mark(k){if(k===on)return;on=k;if(num)num.textContent=String(k+1);ticks.forEach(function(t,j){t.classList.toggle('on',j<=k)})}
+    function reset(){frs.concat(imgs,caps).forEach(function(x){x.removeAttribute('style')});last=-1;on=-1;mark(0)}
+    function rise(x,i){return i===0?1:ease(band(x,i-FW/2,i+FW/2))}
+    function paint(p){
+      if(p===last)return;last=p;
+      var x=p*n,i,r,nx,v;
+      for(i=0;i<n;i++){
+        r=rise(x,i);nx=i<n-1?rise(x,i+1):0;v=nx>=1?0:r;
+        frs[i].style.opacity=v.toFixed(3);frs[i].style.visibility=v>0?'visible':'hidden'; // a faded frame on top must not catch clicks or focus
+        // forward flight: each picture grows through its chapter, then rushes past the camera while the next fades in behind it
+        if(mode==='fly')imgs[i].style.transform='scale('+((1+.14*clamp(x-i+FW/2,0,1+FW)/(1+FW))*(1+.6*nx)).toFixed(4)+')';
+        else imgs[i].style.transform='scale('+(1.07-.07*band(x,i-FW/2,i+1+FW/2)).toFixed(4)+')';
+        var ci=i===0?1:ease(band(x,i,i+FW/2)),co=i<n-1?ease(band(x,i+1-FW/2,i+1)):0;
+        caps[i].style.opacity=(ci*(1-co)).toFixed(3);
+        caps[i].style.transform='translateY('+((1-ci)*22-co*22).toFixed(1)+'px)';
+      }
+      mark(clamp(Math.floor(x),0,n-1));
+    }
+    return {el:el,stage:st,start:start,reset:reset,paint:paint};
+  }
+  var stacks=$$('.stackx').map(Stack);
+
+  /* ---------- reviews in the window ---------- */
+  var REV=$('#reviews'),wStage=$('.wstage',REV),wpane=$('.wpane',REV),wimg=$('img',wpane),quotes=$$('.quote',REV),lastW=-1;
+  function windowFrame(p){
+    if(p===lastW)return;lastW=p;
+    var op=ease(band(p,0,.2));
+    wpane.style.setProperty('--wi',(15*(1-op)).toFixed(2)+'%');wpane.style.setProperty('--wj',(20*(1-op)).toFixed(2)+'%');wpane.style.setProperty('--wr',(28*(1-op)).toFixed(1)+'px');
+    wimg.style.transform='scale('+(1.2-.14*ease(p)).toFixed(4)+')';
+    quotes.forEach(function(q,i){
+      var x=band(p,.18+i*.27,.18+i*.27+.28),inn=ease(band(x,0,.32)),out=ease(band(x,.72,1)),s=(.7+.3*inn)*(1+.55*out);
+      q.style.opacity=(inn*(1-out)).toFixed(3);
+      q.style.transform='translate(-50%,-50%) translateY('+((1-inn)*16-out*12).toFixed(2)+'vh) scale('+s.toFixed(4)+')';
+    });
+  }
+
+  /* ---------- scenic form ---------- */
+  var qw=$('#contact'),area=$('.area',qw),abg=$('.abg',qw),leadForm=$('#lead'),qPinned=false,lastQ=-1;
+  function quoteLayout(){
+    qw.classList.remove('pinned');
+    qPinned=!still&&window.innerWidth>=900&&leadForm.offsetHeight+110<=window.innerHeight-hh;
+    qw.classList.toggle('pinned',qPinned);
+  }
+
+  /* ---------- reveal-on-arrival for plain blocks ---------- */
+  var rv=$$('.rv'),io=null;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+    rv.forEach(function(f){io.observe(f)});
+  }else rv.forEach(function(f){f.classList.add('in')});
+
+  /* ---------- one scroll loop: read everything, then write ---------- */
+  var lastY=-1,solid=null;
+  function span(sec,stage){return Math.max(1,sec.offsetHeight-stage.offsetHeight)}
+  // a section that is not actually pinned (the hero without WebGL) reads 0, not a sub-pixel offset divided by ~1px
+  function pin(sec,stage,top){var sp=sec.offsetHeight-stage.offsetHeight;return sp<2?0:clamp((top-sec.getBoundingClientRect().top)/sp,0,1)}
+  function frame(now){
+    ticking=false;
+    // the header goes solid after the hero, or sooner if the heading scrolls up into it: unpinned (still layout, no WebGL) the copy would slide under clear header text
+    // (the heading's box starts ~7px above its letters: at load in the sideways layout it already reaches under the header by that much)
+    var vh=window.innerHeight,hr=hero.getBoundingClientRect(),hb=header.getBoundingClientRect().bottom,s=hr.bottom<hh+vh*.2||(hcopy.getBoundingClientRect().top<hb-12&&(still||heroP<.42));
+    // the search bar shows once the heading has risen clear of where the bar sticks (12px gap); before that it would cover it
+    var g=findH.getBoundingClientRect().bottom<vh-gobarH-24;
+    if(s!==solid){solid=s;header.classList.toggle('solid',s)}
+    if(g!==gOn){gOn=g;gobar.classList.toggle('wait',!g)}
+    if(still)return;
+    if(window.visualViewport&&visualViewport.scale>1.01)return;
+    var y=window.scrollY;if(y===lastY&&!dirty)return;lastY=y;dirty=false;
+    // read
+    var hq=pin(hero,hStage,0),lr=land.getBoundingClientRect(),lq=pin(land,lStage,hh);
+    var ctops=cards.map(function(c){return c.parentNode.getBoundingClientRect().top});
+    var kq=stacks.map(function(k){return {top:k.el.getBoundingClientRect().top,p:pin(k.el,k.stage,hh)}});
+    var wr=REV.getBoundingClientRect(),wq=pin(REV,wStage,hh),qr=qw.getBoundingClientRect(),qs=qPinned?span(qw,area):0;
+    // write
+    heroVisible=hr.bottom>0;
+    heroP=hq;
+    var hp=ease(hq);
+    knock.style.setProperty('--a',(.8*(1-ease(band(hq,.06,.62)))).toFixed(3));
+    knock.style.setProperty('--k',(1+1.7*ease(band(hq,0,.75))).toFixed(4));
+    hcopy.style.transform='translateY('+(-hp*16).toFixed(2)+'vh)';hcopy.style.opacity=String(1-band(hq,.08,.42));
+    cue.style.opacity=String(1-band(hq,0,.06));
+    if(heroVisible){initHero();heroDraw(now||performance.now());loop()}
+    if(lr.top<vh*2.5&&lr.bottom>-vh){initLand();if(lq!==landP){landP=lq;landFrame(lq)}}
+    cardsFrame(ctops,vh);
+    stacks.forEach(function(k,i){if(kq[i].top<vh*2.5)k.start();k.paint(kq[i].p)});
+    if(wr.top<vh&&wr.bottom>0)windowFrame(wq);
+    var qz=clamp((vh-qr.top)/Math.max(1,vh-hh+qs),0,1);
+    if(qz!==lastQ&&qr.top<vh){lastQ=qz;abg.style.transform='scale('+(1.02+.1*ease(qz)).toFixed(4)+')'}
+  }
+
+  function layout(){
+    hh=header.offsetHeight;gobarH=gobar.offsetHeight;html.style.setProperty('--h',hh+'px');html.style.setProperty('--demo',$('.demo').offsetHeight+'px');
+    quoteLayout();stacks.forEach(function(k){k.reset()});
+    land.style.setProperty('--lhb',(lhead.offsetTop+lhead.offsetHeight+12)+'px');
+    landP=-1;lastW=-1;lastQ=-1;dirty=true;req();
+  }
+  function apply(){
+    still=mq.matches||shortMq.matches;
+    html.classList.toggle('motion',!still);
+    if(still){
+      [hcopy,cue].forEach(function(el){el.style.transform='';el.style.opacity=''});
+      lcaps.concat(gets,quotes).forEach(function(el){el.removeAttribute('style')});
+      [wpane,wimg,abg,legend].forEach(function(el){el.removeAttribute('style')});
+      cards.forEach(function(c){c.removeAttribute('style')});
+      rv.forEach(function(f){f.classList.add('in')});
+      tagRiver.style.opacity=tagBlm.style.opacity='0';
+    }else{initHero()}
+    layout();
+  }
+  [mq,shortMq].forEach(function(m){if(m.addEventListener)m.addEventListener('change',apply);else if(m.addListener)m.addListener(apply)});
+  window.addEventListener('scroll',req,{passive:true});
+  // Phone toolbars resize the window while scrolling; only re-measure for real size changes.
+  var rz=0,lw0=window.innerWidth,lh0=window.innerHeight;
+  window.addEventListener('resize',function(){
+    var w=window.innerWidth,h=window.innerHeight;
+    if(w===lw0&&Math.abs(h-lh0)<160){dirty=true;landP=-1;req();return}
+    lw0=w;lh0=h;clearTimeout(rz);rz=setTimeout(layout,120);
+  });
+  if(window.visualViewport)visualViewport.addEventListener('resize',req);
+  window.addEventListener('pageshow',function(){dirty=true;req()});
+  apply();
+})();
+</script>
+</body>
+</html>
