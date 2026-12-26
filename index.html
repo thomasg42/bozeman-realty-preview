@@ -1110,14 +1110,15 @@ html:not(.motion) .hero .copy{bottom:7vh}}
   var stacks=$$('.stackx').map(Stack);
 
   /* ---------- reviews in the window ---------- */
-  var REV=$('#reviews'),wStage=$('.wstage',REV),wpane=$('.wpane',REV),wimg=$('img',wpane),quotes=$$('.quote',REV),lastW=-1;
+  // qGrow: how much a quote grows as it leaves. Phones and tablets cap it in layout() so the box stays inside the screen (at 1.55x, half-faded text ran past both edges on phones: live check 2026-12-24)
+  var REV=$('#reviews'),wStage=$('.wstage',REV),wpane=$('.wpane',REV),wimg=$('img',wpane),quotes=$$('.quote',REV),lastW=-1,qGrow=.55;
   function windowFrame(p){
     if(p===lastW)return;lastW=p;
     var op=ease(band(p,0,.2));
     wpane.style.setProperty('--wi',(15*(1-op)).toFixed(2)+'%');wpane.style.setProperty('--wj',(20*(1-op)).toFixed(2)+'%');wpane.style.setProperty('--wr',(28*(1-op)).toFixed(1)+'px');
     wimg.style.transform='scale('+(1.2-.14*ease(p)).toFixed(4)+')';
     quotes.forEach(function(q,i){
-      var x=band(p,.18+i*.27,.18+i*.27+.28),inn=ease(band(x,0,.32)),out=ease(band(x,.72,1)),s=(.7+.3*inn)*(1+.55*out);
+      var x=band(p,.18+i*.27,.18+i*.27+.28),inn=ease(band(x,0,.32)),out=ease(band(x,.72,1)),s=(.7+.3*inn)*(1+qGrow*out);
       q.style.opacity=(inn*(1-out)).toFixed(3);
       q.style.transform='translate(-50%,-50%) translateY('+((1-inn)*16-out*12).toFixed(2)+'vh) scale('+s.toFixed(4)+')';
     });
@@ -1191,6 +1192,7 @@ html:not(.motion) .hero .copy{bottom:7vh}}
       if(heroSize())heroPaint();
     }
     land.style.setProperty('--lhb',(lhead.offsetTop+lhead.offsetHeight+12)+'px');
+    if(quotes.length)qGrow=Math.min(.55,Math.max(0,.96*html.clientWidth/Math.max(1,quotes[0].offsetWidth)-1));
     landP=-1;lastW=-1;lastQ=-1;dirty=true;req();
   }
   function apply(){
